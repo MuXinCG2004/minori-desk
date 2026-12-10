@@ -1,0 +1,26 @@
+name: 功能建议
+description: 提议新的功能或改进现有体验
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前可以[搜索已有建议](https://github.com/MuXinCG2004/minori-desk/issues?q=is%3Aissue)。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你想完成什么？现在的操作在哪里遇到了困难？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样改进
+      description: 描述希望增加或调整的行为。有使用步骤的话，可以一起写上。
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考资料（可选）
+      description: 可以附相关 Issue、设计草图或经过脱敏的截图。

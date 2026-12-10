@@ -1,0 +1,7 @@
+/dist/
+/Local/
+/.build/
+/.swiftpm/
+.DS_Store
+__pycache__/
+*.pyc

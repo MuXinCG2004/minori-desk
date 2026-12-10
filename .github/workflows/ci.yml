@@ -1,0 +1,47 @@
+name: macOS CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify macOS package
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build universal application
+        run: |
+          swiftc --version
+          ./Scripts/build.sh
+
+      - name: Verify the ZIP and generate a checksum
+        run: |
+          ./Scripts/verify-package.sh dist/Minori-macOS.zip
+          cd dist
+          shasum -a 256 Minori-macOS.zip > Minori-macOS.zip.sha256
+
+      - name: Upload verified package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Minori-macOS
+          path: |
+            dist/Minori-macOS.zip
+            dist/Minori-macOS.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

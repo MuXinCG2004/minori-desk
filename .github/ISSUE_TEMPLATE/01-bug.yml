@@ -1,0 +1,37 @@
+name: 问题反馈
+description: 报告启动失败、功能异常或界面问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前可以[搜索已有问题](https://github.com/MuXinCG2004/minori-desk/issues?q=is%3Aissue)。
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 请填写 macOS 版本、Mac 芯片和桌宠版本。在访达中选中应用并按 ⌘I 可查看版本。源码构建请附提交编号。
+      placeholder: macOS 15.7，Apple M2，桌宠 v1.x.x
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动或打开相关面板开始描述，并说明出现频率。涉及 GPU 监控时，请注明 SSH 登录方式和页面提示。涉及参考图时，可补充屏幕录制权限状态。
+      placeholder: |
+        1. 打开书桌功能板。
+        2. 点击……
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 实际与预期结果
+      description: 请写明实际发生了什么，以及你预期看到的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 截图或相关日志（可选）
+      description: 如有系统提示，可贴出其原文或添加截图。请先遮盖任务内容、账号、服务器地址和凭据等敏感信息。
